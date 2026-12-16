@@ -142,12 +142,9 @@ if command -v direnv 1>/dev/null 2>&1; then
     eval "$(direnv hook zsh)"
 fi
 
-# NVM
-if [ -d "$HOME/.nvm" ]; then
-    export NVM_DIR="$HOME/.nvm"
-    [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
-    [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
-    nvm use default > /dev/null # This tells the shell to use the default node version
+# nodenv
+if [ -d "$HOME/.nodenv" ]; then
+    eval "$(nodenv init)"
 fi
 
 # rbenv
@@ -170,3 +167,8 @@ fi
 # remove duplicat entries from $PATH
 # zsh uses $path array along with $PATH 
 typeset -U PATH path
+
+# Script which manages git across multiple subdirectories
+if [[ -e "$HOME/klim/syncRepos.sh" ]]; then
+    source <(~/klim/syncRepos.sh --completion zsh)
+fi
